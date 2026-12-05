@@ -216,17 +216,17 @@ footer b{color:#fff;font-weight:500}
 <section class="block submit" id="submit">
   <div class="wrap reveal">
     <div id="submitArea">
-      <div class="sec-head"><span class="tag" style="color:#9FD8C8">STEP 5</span><h2>確認並送出</h2><p>以下為各面向的作答進度，確認 50 題都已作答後即可送出，系統會將您的作答下載成檔案。</p></div>
+      <div class="sec-head"><span class="tag" style="color:#9FD8C8">STEP 5</span><h2>確認並送出</h2><p>以下為各面向的作答進度，確認 50 題都已作答後即可送出。</p></div>
       <div class="summary" id="summary"></div>
       <button class="btn btn-primary" id="submitBtn">送出問卷</button>
       <div class="notice" id="notice"></div>
-      <span class="demo-note" style="color:#C9D3E0">送出後會下載作答檔，請寄回給研究者</span>
+      
     </div>
     <div class="thanks" id="thanks">
       <h3>感謝您的填答！</h3>
-      <p style="color:#C9D3E0">您的作答已下載為檔案（CSV，可用 Excel 開啟）。<br>請將該檔案寄回給研究者。</p>
+      <p style="color:#C9D3E0">您的作答已成功送出，僅用於碩士學位論文之學術分析。</p>
       <p style="margin-top:18px"><a id="dlLink" class="btn btn-ghost" style="margin:0" href="#">下載作答檔</a></p>
-      <p style="color:#9FB0C4;font-size:14px;margin-top:14px">若沒有自動下載，請點上方按鈕。資料僅存在您的電腦，不會上傳至任何伺服器。</p>
+      <p style="color:#9FB0C4;font-size:14px;margin-top:14px">如需保留自己的作答紀錄，可點上方按鈕下載（選用）。</p>
     </div>
   </div>
 </section>
@@ -237,6 +237,8 @@ footer b{color:#fff;font-weight:500}
 </footer>
 
 <script>
+// 答卷送往 Google 試算表（Apps Script 網頁應用程式）
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzz8a175EdF2arJxZvdosz6MIPHKZr9hERB0Zth1ckWL8SrBBdqO_VTofkPOXluw0s8OQ/exec';
 const DATA = {"consent": [{"order": 1, "type": "標題", "text": "【填答說明與學術倫理聲明】"}, {"order": 2, "type": "段落", "text": "受訪者您好:感謝您撥冗參與本研究!本問卷旨在以舊版 B 型企業評估架構(BIA)之「治理、員工、社區、環境、顧客」五大面向,盤點本公司管理制度現況與差距,作為提出分階段改善建議之依據。"}, {"order": 3, "type": "條列", "text": "1. 本評核表不記名,僅以填答者代碼及職能記錄,不揭露公司及個人可辨識資訊。所有資料僅供碩士學位論文學術分析之用,不涉及任何個人考評;採自願參與,可拒答或隨時退出,敬請安心填答。"}, {"order": 4, "type": "條列", "text": "2. 本表依五大面向各 10 題,共 50 題,由研究者依 BIA 邏輯整理,非 B Lab 官方題庫,結果亦不代表認證資格。請依您對公司實況的了解勾選「是」、「否」或「不清楚」,無須推測;如有相關制度或文件,請於「佐證」欄簡述。"}], "info": ["企業／個案名稱", "填寫者", "日期"], "questions": [{"id": "G01", "dim": "治理", "text": "企業是否明確說明經營使命及對利害關係人的責任。", "options": ["是", "否", "不清楚"]}, {"id": "G02", "dim": "治理", "text": "重大決策是否考量員工、顧客、社區與環境影響。", "options": ["是", "否", "不清楚"]}, {"id": "G03", "dim": "治理", "text": "是否建立誠信、倫理或法規遵循相關政策。", "options": ["是", "否", "不清楚"]}, {"id": "G04", "dim": "治理", "text": "重要管理責任與決策權限是否有明確分工。", "options": ["是", "否", "不清楚"]}, {"id": "G05", "dim": "治理", "text": "是否設定社會或環境相關管理目標。", "options": ["是", "否", "不清楚"]}, {"id": "G06", "dim": "治理", "text": "是否定期檢視重要營運與非財務績效。", "options": ["是", "否", "不清楚"]}, {"id": "G07", "dim": "治理", "text": "是否保留重大決策、政策與執行紀錄。", "options": ["是", "否", "不清楚"]}, {"id": "G08", "dim": "治理", "text": "是否建立利益衝突或申訴處理機制。", "options": ["是", "否", "不清楚"]}, {"id": "G09", "dim": "治理", "text": "是否對員工或外部利害關係人提供必要的企業資訊。", "options": ["是", "否", "不清楚"]}, {"id": "G10", "dim": "治理", "text": "是否有機制追蹤公司制度改善事項。", "options": ["是", "否", "不清楚"]}, {"id": "W01", "dim": "員工", "text": "薪資與福利制度是否具一致性與可說明性。", "options": ["是", "否", "不清楚"]}, {"id": "W02", "dim": "員工", "text": "員工是否享有依法應有之休假、保險與基本權益。", "options": ["是", "否", "不清楚"]}, {"id": "W03", "dim": "員工", "text": "是否提供安全與健康的工作環境。", "options": ["是", "否", "不清楚"]}, {"id": "W04", "dim": "員工", "text": "是否有教育訓練或職務能力發展安排。", "options": ["是", "否", "不清楚"]}, {"id": "W05", "dim": "員工", "text": "員工是否有固定溝通、回饋或表達意見之管道。", "options": ["是", "否", "不清楚"]}, {"id": "W06", "dim": "員工", "text": "是否有員工申訴、性騷擾防治或職場衝突處理機制。", "options": ["是", "否", "不清楚"]}, {"id": "W07", "dim": "員工", "text": "是否關注員工流動、留任及工作滿意情形。", "options": ["是", "否", "不清楚"]}, {"id": "W08", "dim": "員工", "text": "是否有支持員工家庭照顧、育嬰或彈性需求之制度。", "options": ["是", "否", "不清楚"]}, {"id": "W09", "dim": "員工", "text": "員工政策是否以書面方式提供並一致適用。", "options": ["是", "否", "不清楚"]}, {"id": "W10", "dim": "員工", "text": "是否有機制辨識員工培訓與專業資格需求。", "options": ["是", "否", "不清楚"]}, {"id": "C01", "dim": "社區", "text": "一般採購在品質條件相當時，是否考量在地供應商。", "options": ["是", "否", "不清楚"]}, {"id": "C02", "dim": "社區", "text": "專業產品採購是否有供應商選擇與評估原則。", "options": ["是", "否", "不清楚"]}, {"id": "C03", "dim": "社區", "text": "是否對供應商之法規、品質、勞動或環境風險進行管理。", "options": ["是", "否", "不清楚"]}, {"id": "C04", "dim": "社區", "text": "企業是否與在地社區、學校、公益或專業團體建立合作。", "options": ["是", "否", "不清楚"]}, {"id": "C05", "dim": "社區", "text": "是否有捐贈、志工或其他社會參與活動。", "options": ["是", "否", "不清楚"]}, {"id": "C06", "dim": "社區", "text": "招募或合作時是否考量多元與平等機會。", "options": ["是", "否", "不清楚"]}, {"id": "C07", "dim": "社區", "text": "是否掌握主要供應商所在地與供應鏈集中風險。", "options": ["是", "否", "不清楚"]}, {"id": "C08", "dim": "社區", "text": "是否與供應商建立長期合作與溝通機制。", "options": ["是", "否", "不清楚"]}, {"id": "C09", "dim": "社區", "text": "是否避免因採購壓力造成不合理供應商關係。", "options": ["是", "否", "不清楚"]}, {"id": "C10", "dim": "社區", "text": "企業是否評估自身營運對社區或外部利害關係人的正負面影響。", "options": ["是", "否", "不清楚"]}, {"id": "E01", "dim": "環境", "text": "企業是否辨識主要能源與資源使用項目。", "options": ["是", "否", "不清楚"]}, {"id": "E02", "dim": "環境", "text": "是否有節能、減少耗材或提升資源效率之措施。", "options": ["是", "否", "不清楚"]}, {"id": "E03", "dim": "環境", "text": "是否管理一般廢棄物、回收物及特殊廢棄物。", "options": ["是", "否", "不清楚"]}, {"id": "E04", "dim": "環境", "text": "涉及化學品或特殊物質時，是否建立安全與管理程序。", "options": ["是", "否", "不清楚"]}, {"id": "E05", "dim": "環境", "text": "是否記錄包材使用並評估減量或替代可行性。", "options": ["是", "否", "不清楚"]}, {"id": "E06", "dim": "環境", "text": "運輸與物流安排是否考量效率與環境影響。", "options": ["是", "否", "不清楚"]}, {"id": "E07", "dim": "環境", "text": "是否建立環境或安全相關政策與責任分工。", "options": ["是", "否", "不清楚"]}, {"id": "E08", "dim": "環境", "text": "是否有環境事件、異常或改善紀錄。", "options": ["是", "否", "不清楚"]}, {"id": "E09", "dim": "環境", "text": "是否建立可量化之環境目標或追蹤指標。", "options": ["是", "否", "不清楚"]}, {"id": "E10", "dim": "環境", "text": "若特定材料無法替代，是否留下技術、法規或品質限制之說明。", "options": ["是", "否", "不清楚"]}, {"id": "U01", "dim": "顧客", "text": "產品與服務品質是否有明確的確認與管理流程。", "options": ["是", "否", "不清楚"]}, {"id": "U02", "dim": "顧客", "text": "是否能提供必要的產品規格、原廠文件或品質資訊。", "options": ["是", "否", "不清楚"]}, {"id": "U03", "dim": "顧客", "text": "交付、驗收或售後服務是否有紀錄。", "options": ["是", "否", "不清楚"]}, {"id": "U04", "dim": "顧客", "text": "是否建立客訴、退換貨或品質異常處理機制。", "options": ["是", "否", "不清楚"]}, {"id": "U05", "dim": "顧客", "text": "顧客意見是否被回饋至內部改善。", "options": ["是", "否", "不清楚"]}, {"id": "U06", "dim": "顧客", "text": "是否保護顧客個資與商業敏感資訊。", "options": ["是", "否", "不清楚"]}, {"id": "U07", "dim": "顧客", "text": "行銷、報價與產品資訊是否避免誤導。", "options": ["是", "否", "不清楚"]}, {"id": "U08", "dim": "顧客", "text": "是否辨識產品使用可能涉及的安全或法規風險。", "options": ["是", "否", "不清楚"]}, {"id": "U09", "dim": "顧客", "text": "是否追蹤長期客戶關係、滿意度或服務品質。", "options": ["是", "否", "不清楚"]}, {"id": "U10", "dim": "顧客", "text": "是否針對專業客戶提供適當技術支援與使用資訊。", "options": ["是", "否", "不清楚"]}]};
 const DIMS = [
   {code:'G',name:'治理',en:'Governance',desc:'使命、倫理誠信、權責分工與決策透明',
@@ -362,10 +364,12 @@ btn.addEventListener('click',()=>{
   const who=(payload.info[DATA.info[1]]||'未具名').replace(/[\\/:*?"<>|\s]/g,'_');
   const fname=`BIA問卷_${who}_${new Date().toISOString().slice(0,10)}.csv`;
   const url=URL.createObjectURL(blob);
-  const link=document.getElementById('dlLink'); link.href=url; link.download=fname; link.textContent='重新下載：'+fname;
-  link.click();
-  document.getElementById('submitArea').style.display='none';
-  document.getElementById('thanks').style.display='block';
+  const link=document.getElementById('dlLink'); link.href=url; link.download=fname; link.textContent='下載我的作答備份';
+  const done=()=>{document.getElementById('submitArea').style.display='none';document.getElementById('thanks').style.display='block';};
+  btn.disabled=true; btn.textContent='送出中…'; document.getElementById('notice').textContent='';
+  fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+    .then(done)
+    .catch(()=>{btn.disabled=false;btn.textContent='送出問卷';document.getElementById('notice').textContent='送出失敗，請檢查網路連線後再試一次。';});
 });
 
 // nav state

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B 型企業五大面向診斷問卷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-dark:#16233A;--c-darker:#0E1828;--c-primary:#1A7A63;--c-primary-dark:#145F4D;--c-accent:#F26B5B;
+  --c-bg:#FFFFFF;--c-bg-alt:#F4F6F8;--c-text:#1E2733;--c-text-muted:#5B6675;--c-border:#DDE2E8;
+  --G:#3B5BA9;--W:#E09F3E;--C:#8E5BA8;--E:#2E9E5B;--U:#D9534F;
+  --shadow:0 6px 20px rgba(22,35,58,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--c-text);font-size:16px;line-height:1.8;background:var(--c-bg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s;color:#fff}
+.nav.scrolled{background:#fff;color:var(--c-text);box-shadow:var(--shadow)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px}
+.brand-mark{width:30px;height:30px;border-radius:50%;background:var(--c-primary);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+.nav-links{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav-links a{opacity:.85;padding:4px 0;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{opacity:1;border-color:var(--c-primary)}
+.burger{display:none;background:none;border:0;color:inherit;font-size:24px;cursor:pointer}
+.progress{position:fixed;top:68px;left:0;right:0;height:4px;background:rgba(0,0,0,.06);z-index:49;opacity:0;transition:opacity .3s}
+.nav.scrolled + .progress{opacity:1}
+.progress span{display:block;height:100%;width:0;background:var(--c-primary);transition:width .3s}
+
+/* hero */
+.hero{min-height:92vh;display:flex;align-items:center;color:#fff;
+  background:radial-gradient(circle at 85% 20%,rgba(26,122,99,.45),transparent 45%),radial-gradient(circle at 10% 90%,rgba(242,107,91,.22),transparent 40%),var(--c-dark);
+  position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-top:68px}
+.eyebrow{display:inline-block;font-size:14px;letter-spacing:.12em;color:#9FD8C8;margin-bottom:18px}
+.hero h1{font-size:44px;line-height:1.3;font-weight:700;max-width:720px}
+.hero p.sub{font-size:18px;color:#C9D3E0;margin:20px 0 36px;max-width:640px}
+.hero-meta{display:flex;gap:28px;margin-top:48px;color:#C9D3E0;font-size:14px;flex-wrap:wrap}
+.hero-meta b{display:block;color:#fff;font-size:28px;line-height:1.2}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 32px;font-size:16px;font-weight:500;border:2px solid transparent;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-primary{background:var(--c-primary);color:#fff}
+.btn-primary:hover{background:var(--c-primary-dark);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;margin-left:12px}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+/* sections */
+section.block{padding:96px 0}
+section.alt{background:var(--c-bg-alt)}
+.sec-head{margin-bottom:40px}
+.sec-head .tag{font-size:14px;color:var(--c-primary);font-weight:700;letter-spacing:.1em}
+.sec-head h2{font-size:32px;line-height:1.35;margin-top:6px}
+.sec-head p{color:var(--c-text-muted);margin-top:8px}
+.card{background:#fff;border:1px solid var(--c-border);border-radius:16px;box-shadow:var(--shadow);padding:36px}
+
+/* consent */
+.consent h3{font-size:20px;margin-bottom:12px}
+.consent p{margin-bottom:14px}
+.consent ol{padding-left:0;list-style:none}
+.consent li{position:relative;padding-left:40px;margin-bottom:14px}
+.consent li .n{position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--c-bg-alt);color:var(--c-primary);font-weight:700;font-size:14px;display:grid;place-items:center}
+.agree{display:flex;align-items:center;gap:12px;margin-top:24px;padding:16px 20px;border-radius:12px;background:#EEF7F4;font-weight:500;cursor:pointer}
+.agree input{width:20px;height:20px;accent-color:var(--c-primary)}
+
+/* dimension cards */
+.dims{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.dim-card{background:#fff;border-radius:16px;padding:28px 18px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--c-border);transition:transform .2s}
+.dim-card:hover{transform:translateY(-4px)}
+.dim-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;color:#fff}
+.dim-icon svg{width:30px;height:30px}
+.dim-card h3{font-size:20px;line-height:1.4}
+.dim-card .en{font-size:13px;color:var(--c-text-muted);letter-spacing:.05em}
+.dim-card p{font-size:14px;color:var(--c-text-muted);margin-top:10px;line-height:1.6}
+.dim-card .cnt{display:inline-block;margin-top:12px;font-size:13px;font-weight:500;padding:2px 12px;border-radius:999px;background:var(--c-bg-alt)}
+
+/* info form */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+label.field span{display:block;font-weight:500;margin-bottom:6px}
+label.field span i{color:var(--c-accent);font-style:normal}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--c-border);border-radius:10px;background:#fff;color:var(--c-text)}
+input:focus,textarea:focus{outline:2px solid var(--c-primary);outline-offset:1px;border-color:transparent}
+
+/* question sections */
+.dim-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;border-left:6px solid var(--dc);padding-left:18px}
+.dim-head .tag{color:var(--dc)}
+.dim-count{font-size:14px;color:var(--c-text-muted);white-space:nowrap}
+.dim-count b{color:var(--c-text)}
+.q{background:#fff;border:1px solid var(--c-border);border-radius:16px;padding:24px 28px;margin-bottom:16px;box-shadow:0 2px 8px rgba(22,35,58,.04);transition:border-color .2s}
+.q.missing{border-left:5px solid var(--c-accent)}
+.q-title{display:flex;gap:14px;align-items:flex-start;font-size:18px;font-weight:500;line-height:1.6}
+.q-id{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--dc);border-radius:8px;padding:2px 9px;margin-top:3px}
+.q-title i{color:var(--c-accent);font-style:normal}
+.opts{display:flex;gap:12px;margin:18px 0 16px}
+.opt{flex:0 0 120px;position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:block;text-align:center;padding:9px 0;border:1.5px solid var(--c-border);border-radius:999px;font-weight:500;transition:all .15s;background:#fff}
+.opt input:focus-visible + span{outline:2px solid var(--c-primary);outline-offset:2px}
+.opt:hover span{border-color:#AAB4C0}
+.opt input:checked + span.v-是{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.opt input:checked + span.v-否{background:#5B6675;border-color:#5B6675;color:#fff}
+.opt input:checked + span.v-不清楚{background:#E3B341;border-color:#E3B341;color:#1E2733}
+.ev-label{font-size:14px;color:var(--c-text-muted);margin-bottom:6px;display:block}
+.q textarea{min-height:64px;resize:vertical}
+details.more{margin-top:12px;font-size:14px;color:var(--c-text-muted)}
+details.more summary{cursor:pointer;width:max-content}
+details.more .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+
+/* submit */
+.submit{background:var(--c-dark);color:#fff}
+.submit .sec-head p{color:#C9D3E0}
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:36px}
+.sum-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px}
+.sum-item .nm{font-size:14px;color:#C9D3E0;display:flex;align-items:center;gap:8px}
+.sum-item .nm::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dc)}
+.sum-item b{font-size:26px;display:block;margin-top:4px}
+.sum-bar{height:4px;background:rgba(255,255,255,.12);border-radius:4px;margin-top:10px;overflow:hidden}
+.sum-bar span{display:block;height:100%;background:var(--dc);width:0;transition:width .3s}
+.notice{margin-top:18px;font-size:14px;color:#F7B2A9;min-height:1.6em}
+.thanks{display:none;text-align:center;padding:40px 0}
+.thanks h3{font-size:28px;margin-bottom:10px}
+.demo-note{display:inline-block;margin-top:14px;font-size:13px;color:#9FB0C4;border:1px dashed rgba(255,255,255,.25);border-radius:8px;padding:4px 12px}
+
+footer{background:var(--c-darker);color:#9FB0C4;font-size:14px;padding:36px 0;text-align:center;line-height:2}
+footer b{color:#fff;font-weight:500}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:none}
+.locked{opacity:.4;pointer-events:none;filter:grayscale(.3);transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:768px){
+  section.block{padding:56px 0}
+  .hero h1{font-size:30px}.hero p.sub{font-size:16px}
+  .sec-head h2{font-size:24px}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;color:var(--c-text);flex-direction:column;gap:0;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:14px 24px;border:0;border-top:1px solid var(--c-border)}
+  .burger{display:block}
+  .dims{grid-template-columns:1fr 1fr}
+  .info-grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}
+  .card{padding:24px}
+  .q{padding:20px}
+  .q-title{font-size:17px}
+  .opt{flex:1}
+  details.more .two{grid-template-columns:1fr}
+  .btn-ghost{margin:12px 0 0}
+  .dim-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand"><span class="brand-mark">B</span>五大面向診斷問卷</a>
+    <button class="burger" aria-label="開啟選單" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+    <nav class="nav-links" id="links">
+      <a href="#consent">說明</a>
+      <a href="#info">基本資料</a>
+      <a href="#dimensions">五大面向</a>
+      <a href="#submit">送出</a>
+    </nav>
+  </div>
+</header>
+<div class="progress"><span id="progressBar"></span></div>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <span class="eyebrow">輔仁大學 社會企業碩士學位學程｜學術研究問卷</span>
+    <h1>B 型企業五大面向<br>診斷評核問卷</h1>
+    <p class="sub">以舊版 B 型企業評估架構（BIA）之治理、員工、社區、環境、顧客五大面向，盤點公司管理制度現況，作為提出分階段改善建議之依據。</p>
+    <a href="#consent" class="btn btn-primary">開始填答 →</a><a href="#dimensions" class="btn btn-ghost">了解五大面向</a>
+    <div class="hero-meta">
+      <div><b>5</b>大面向</div>
+      <div><b>50</b>道題目</div>
+      <div><b>不記名</b>僅供學術分析</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="consent">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="tag">STEP 1</span><h2>填答說明與學術倫理聲明</h2></div>
+    <div class="card consent" id="consentBody"></div>
+    <label class="agree"><input type="checkbox" id="agree"> 我已閱讀上述說明，並同意參與本研究</label>
+  </div>
+</section>
+
+<section class="block alt" id="dimensions">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="tag">STEP 2</span><h2>五大面向</h2><p>每個面向 10 題，請依您對公司實況的了解作答。點選卡片可直接跳到該面向。</p></div>
+    <div class="dims" id="dimCards"></div>
+  </div>
+</section>
+
+<div id="formArea" class="locked">
+<section class="block" id="info">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="tag">STEP 3</span><h2>基本資料</h2></div>
+    <div class="card"><div class="info-grid" id="infoFields"></div></div>
+  </div>
+</section>
+
+<div id="qSections"></div>
+</div>
+
+<section class="block submit" id="submit">
+  <div class="wrap reveal">
+    <div id="submitArea">
+      <div class="sec-head"><span class="tag" style="color:#9FD8C8">STEP 5</span><h2>確認並送出</h2><p>以下為各面向的作答進度，確認 50 題都已作答後即可送出，系統會將您的作答下載成檔案。</p></div>
+      <div class="summary" id="summary"></div>
+      <button class="btn btn-primary" id="submitBtn">送出問卷</button>
+      <div class="notice" id="notice"></div>
+      <span class="demo-note" style="color:#C9D3E0">送出後會下載作答檔，請寄回給研究者</span>
+    </div>
+    <div class="thanks" id="thanks">
+      <h3>感謝您的填答！</h3>
+      <p style="color:#C9D3E0">您的作答已下載為檔案（CSV，可用 Excel 開啟）。<br>請將該檔案寄回給研究者。</p>
+      <p style="margin-top:18px"><a id="dlLink" class="btn btn-ghost" style="margin:0" href="#">下載作答檔</a></p>
+      <p style="color:#9FB0C4;font-size:14px;margin-top:14px">若沒有自動下載，請點上方按鈕。資料僅存在您的電腦，不會上傳至任何伺服器。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><b>中小企業導入 B 型企業評估架構之診斷與改善研究</b></div>
+  <div>輔仁大學管理學院 社會企業碩士學位學程｜指導教授：李禮孟 博士｜研究生：王中豫</div>
+</footer>
+
+<script>
+const DATA = {"consent": [{"order": 1, "type": "標題", "text": "【填答說明與學術倫理聲明】"}, {"order": 2, "type": "段落", "text": "受訪者您好:感謝您撥冗參與本研究!本問卷旨在以舊版 B 型企業評估架構(BIA)之「治理、員工、社區、環境、顧客」五大面向,盤點本公司管理制度現況與差距,作為提出分階段改善建議之依據。"}, {"order": 3, "type": "條列", "text": "1. 本評核表不記名,僅以填答者代碼及職能記錄,不揭露公司及個人可辨識資訊。所有資料僅供碩士學位論文學術分析之用,不涉及任何個人考評;採自願參與,可拒答或隨時退出,敬請安心填答。"}, {"order": 4, "type": "條列", "text": "2. 本表依五大面向各 10 題,共 50 題,由研究者依 BIA 邏輯整理,非 B Lab 官方題庫,結果亦不代表認證資格。請依您對公司實況的了解勾選「是」、「否」或「不清楚」,無須推測;如有相關制度或文件,請於「佐證」欄簡述。"}], "info": ["企業／個案名稱", "填寫者", "日期"], "questions": [{"id": "G01", "dim": "治理", "text": "企業是否明確說明經營使命及對利害關係人的責任。", "options": ["是", "否", "不清楚"]}, {"id": "G02", "dim": "治理", "text": "重大決策是否考量員工、顧客、社區與環境影響。", "options": ["是", "否", "不清楚"]}, {"id": "G03", "dim": "治理", "text": "是否建立誠信、倫理或法規遵循相關政策。", "options": ["是", "否", "不清楚"]}, {"id": "G04", "dim": "治理", "text": "重要管理責任與決策權限是否有明確分工。", "options": ["是", "否", "不清楚"]}, {"id": "G05", "dim": "治理", "text": "是否設定社會或環境相關管理目標。", "options": ["是", "否", "不清楚"]}, {"id": "G06", "dim": "治理", "text": "是否定期檢視重要營運與非財務績效。", "options": ["是", "否", "不清楚"]}, {"id": "G07", "dim": "治理", "text": "是否保留重大決策、政策與執行紀錄。", "options": ["是", "否", "不清楚"]}, {"id": "G08", "dim": "治理", "text": "是否建立利益衝突或申訴處理機制。", "options": ["是", "否", "不清楚"]}, {"id": "G09", "dim": "治理", "text": "是否對員工或外部利害關係人提供必要的企業資訊。", "options": ["是", "否", "不清楚"]}, {"id": "G10", "dim": "治理", "text": "是否有機制追蹤公司制度改善事項。", "options": ["是", "否", "不清楚"]}, {"id": "W01", "dim": "員工", "text": "薪資與福利制度是否具一致性與可說明性。", "options": ["是", "否", "不清楚"]}, {"id": "W02", "dim": "員工", "text": "員工是否享有依法應有之休假、保險與基本權益。", "options": ["是", "否", "不清楚"]}, {"id": "W03", "dim": "員工", "text": "是否提供安全與健康的工作環境。", "options": ["是", "否", "不清楚"]}, {"id": "W04", "dim": "員工", "text": "是否有教育訓練或職務能力發展安排。", "options": ["是", "否", "不清楚"]}, {"id": "W05", "dim": "員工", "text": "員工是否有固定溝通、回饋或表達意見之管道。", "options": ["是", "否", "不清楚"]}, {"id": "W06", "dim": "員工", "text": "是否有員工申訴、性騷擾防治或職場衝突處理機制。", "options": ["是", "否", "不清楚"]}, {"id": "W07", "dim": "員工", "text": "是否關注員工流動、留任及工作滿意情形。", "options": ["是", "否", "不清楚"]}, {"id": "W08", "dim": "員工", "text": "是否有支持員工家庭照顧、育嬰或彈性需求之制度。", "options": ["是", "否", "不清楚"]}, {"id": "W09", "dim": "員工", "text": "員工政策是否以書面方式提供並一致適用。", "options": ["是", "否", "不清楚"]}, {"id": "W10", "dim": "員工", "text": "是否有機制辨識員工培訓與專業資格需求。", "options": ["是", "否", "不清楚"]}, {"id": "C01", "dim": "社區", "text": "一般採購在品質條件相當時，是否考量在地供應商。", "options": ["是", "否", "不清楚"]}, {"id": "C02", "dim": "社區", "text": "專業產品採購是否有供應商選擇與評估原則。", "options": ["是", "否", "不清楚"]}, {"id": "C03", "dim": "社區", "text": "是否對供應商之法規、品質、勞動或環境風險進行管理。", "options": ["是", "否", "不清楚"]}, {"id": "C04", "dim": "社區", "text": "企業是否與在地社區、學校、公益或專業團體建立合作。", "options": ["是", "否", "不清楚"]}, {"id": "C05", "dim": "社區", "text": "是否有捐贈、志工或其他社會參與活動。", "options": ["是", "否", "不清楚"]}, {"id": "C06", "dim": "社區", "text": "招募或合作時是否考量多元與平等機會。", "options": ["是", "否", "不清楚"]}, {"id": "C07", "dim": "社區", "text": "是否掌握主要供應商所在地與供應鏈集中風險。", "options": ["是", "否", "不清楚"]}, {"id": "C08", "dim": "社區", "text": "是否與供應商建立長期合作與溝通機制。", "options": ["是", "否", "不清楚"]}, {"id": "C09", "dim": "社區", "text": "是否避免因採購壓力造成不合理供應商關係。", "options": ["是", "否", "不清楚"]}, {"id": "C10", "dim": "社區", "text": "企業是否評估自身營運對社區或外部利害關係人的正負面影響。", "options": ["是", "否", "不清楚"]}, {"id": "E01", "dim": "環境", "text": "企業是否辨識主要能源與資源使用項目。", "options": ["是", "否", "不清楚"]}, {"id": "E02", "dim": "環境", "text": "是否有節能、減少耗材或提升資源效率之措施。", "options": ["是", "否", "不清楚"]}, {"id": "E03", "dim": "環境", "text": "是否管理一般廢棄物、回收物及特殊廢棄物。", "options": ["是", "否", "不清楚"]}, {"id": "E04", "dim": "環境", "text": "涉及化學品或特殊物質時，是否建立安全與管理程序。", "options": ["是", "否", "不清楚"]}, {"id": "E05", "dim": "環境", "text": "是否記錄包材使用並評估減量或替代可行性。", "options": ["是", "否", "不清楚"]}, {"id": "E06", "dim": "環境", "text": "運輸與物流安排是否考量效率與環境影響。", "options": ["是", "否", "不清楚"]}, {"id": "E07", "dim": "環境", "text": "是否建立環境或安全相關政策與責任分工。", "options": ["是", "否", "不清楚"]}, {"id": "E08", "dim": "環境", "text": "是否有環境事件、異常或改善紀錄。", "options": ["是", "否", "不清楚"]}, {"id": "E09", "dim": "環境", "text": "是否建立可量化之環境目標或追蹤指標。", "options": ["是", "否", "不清楚"]}, {"id": "E10", "dim": "環境", "text": "若特定材料無法替代，是否留下技術、法規或品質限制之說明。", "options": ["是", "否", "不清楚"]}, {"id": "U01", "dim": "顧客", "text": "產品與服務品質是否有明確的確認與管理流程。", "options": ["是", "否", "不清楚"]}, {"id": "U02", "dim": "顧客", "text": "是否能提供必要的產品規格、原廠文件或品質資訊。", "options": ["是", "否", "不清楚"]}, {"id": "U03", "dim": "顧客", "text": "交付、驗收或售後服務是否有紀錄。", "options": ["是", "否", "不清楚"]}, {"id": "U04", "dim": "顧客", "text": "是否建立客訴、退換貨或品質異常處理機制。", "options": ["是", "否", "不清楚"]}, {"id": "U05", "dim": "顧客", "text": "顧客意見是否被回饋至內部改善。", "options": ["是", "否", "不清楚"]}, {"id": "U06", "dim": "顧客", "text": "是否保護顧客個資與商業敏感資訊。", "options": ["是", "否", "不清楚"]}, {"id": "U07", "dim": "顧客", "text": "行銷、報價與產品資訊是否避免誤導。", "options": ["是", "否", "不清楚"]}, {"id": "U08", "dim": "顧客", "text": "是否辨識產品使用可能涉及的安全或法規風險。", "options": ["是", "否", "不清楚"]}, {"id": "U09", "dim": "顧客", "text": "是否追蹤長期客戶關係、滿意度或服務品質。", "options": ["是", "否", "不清楚"]}, {"id": "U10", "dim": "顧客", "text": "是否針對專業客戶提供適當技術支援與使用資訊。", "options": ["是", "否", "不清楚"]}]};
+const DIMS = [
+  {code:'G',name:'治理',en:'Governance',desc:'使命、倫理誠信、權責分工與決策透明',
+   icon:'<path d="M12 3 3 8h18L12 3Zm-7 7v7m4.7-7v7m4.6-7v7M19 10v7M3 20h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {code:'W',name:'員工',en:'Workers',desc:'薪酬福利、職場安全、訓練與溝通',
+   icon:'<circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="9" r="2.4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6m1-5.5c2.6.3 5 2.2 5 5.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+  {code:'C',name:'社區',en:'Community',desc:'供應商合作、在地連結與社會參與',
+   icon:'<path d="M3 11 12 4l9 7M5 9.5V20h14V9.5M10 20v-5h4v5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {code:'E',name:'環境',en:'Environment',desc:'能源資源、包材運輸與廢棄物管理',
+   icon:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {code:'U',name:'顧客',en:'Customers',desc:'品質文件、個資保護與客訴處理',
+   icon:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>'}
+];
+const byName = Object.fromEntries(DIMS.map(d=>[d.name,d]));
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// consent
+let ch='', n=0, inList=false;
+DATA.consent.sort((a,b)=>a.order-b.order).forEach(c=>{
+  if(c.type==='標題'){document.querySelector('#consent h2').textContent=c.text.replace(/[【】]/g,'');return;}
+  if(c.type==='條列'){
+    if(!inList){ch+='<ol>';inList=true;}
+    n++; ch+=`<li><span class="n">${n}</span>${esc(c.text.replace(/^\s*\d+[\.、]\s*/,''))}</li>`; return;
+  }
+  if(inList){ch+='</ol>';inList=false;}
+  c.text.split('\n').forEach(t=>{ if(t.trim()) ch+=`<p>${esc(t)}</p>`; });
+});
+if(inList) ch+='</ol>';
+document.getElementById('consentBody').innerHTML = ch;
+
+// dim cards
+const groups = {};
+DATA.questions.forEach(q=>{(groups[q.dim]=groups[q.dim]||[]).push(q)});
+document.getElementById('dimCards').innerHTML = DIMS.map(d=>`
+  <a class="dim-card" href="#${d.code}" style="--dc:var(--${d.code})">
+    <div class="dim-icon" style="background:var(--${d.code})"><svg viewBox="0 0 24 24">${d.icon}</svg></div>
+    <h3>${d.name}</h3><div class="en">${d.en.toUpperCase()}</div>
+    <p>${d.desc}</p><span class="cnt">${(groups[d.name]||[]).length} 題</span>
+  </a>`).join('');
+
+// info
+document.getElementById('infoFields').innerHTML = DATA.info.map((f,i)=>`
+  <label class="field"><span>${esc(f)}</span>
+  <input type="${f.includes('日期')?'date':'text'}" name="info_${i}" ${f.includes('日期')?`value="${new Date().toISOString().slice(0,10)}"`:''}></label>`).join('');
+
+// questions
+document.getElementById('qSections').innerHTML = Object.entries(groups).map(([dim,qs],gi)=>{
+  const d = byName[dim]||{code:dim,en:''};
+  return `<section class="block ${gi%2===0?'alt':''}" id="${d.code}" style="--dc:var(--${d.code})">
+  <div class="wrap reveal">
+    <div class="dim-head"><div class="sec-head" style="margin:0"><span class="tag">STEP 4 · ${gi+1}/5　${d.en.toUpperCase()}</span><h2>${esc(dim)}</h2></div>
+      <div class="dim-count">已答 <b id="cnt-${d.code}">0</b> / ${qs.length}</div></div>
+    ${qs.map(q=>`
+    <div class="q" id="q-${q.id}">
+      <div class="q-title"><span class="q-id">${q.id}</span><div>${esc(q.text)} <i>*</i></div></div>
+      <div class="opts" role="radiogroup" aria-label="${q.id}">
+        ${q.options.map(o=>`<label class="opt"><input type="radio" name="${q.id}" value="${esc(o)}"><span class="v-${esc(o)}">${esc(o)}</span></label>`).join('')}
+      </div>
+      <label class="ev-label" for="ev-${q.id}">佐證／文件或案例（選填）</label>
+      <textarea id="ev-${q.id}" name="ev_${q.id}" placeholder="可簡述相關制度、文件或實際案例"></textarea>
+      <details class="more"><summary>改善想法、備註（選填）</summary>
+        <div class="two"><textarea name="imp_${q.id}" placeholder="改善想法"></textarea><textarea name="note_${q.id}" placeholder="備註"></textarea></div>
+      </details>
+    </div>`).join('')}
+  </div></section>`;
+}).join('');
+
+// summary
+document.getElementById('summary').innerHTML = DIMS.map(d=>`
+  <div class="sum-item" style="--dc:var(--${d.code})"><div class="nm">${d.name}</div>
+  <b><span id="s-${d.code}">0</span><small style="font-size:14px;color:#9FB0C4"> / ${(groups[d.name]||[]).length}</small></b>
+  <div class="sum-bar"><span id="sb-${d.code}"></span></div></div>`).join('');
+
+const total = DATA.questions.length;
+function update(){
+  let all=0;
+  Object.entries(groups).forEach(([dim,qs])=>{
+    const code=(byName[dim]||{}).code||dim;
+    const c=qs.filter(q=>document.querySelector(`input[name="${q.id}"]:checked`)).length;
+    all+=c;
+    document.getElementById('cnt-'+code).textContent=c;
+    document.getElementById('s-'+code).textContent=c;
+    document.getElementById('sb-'+code).style.width=(c/qs.length*100)+'%';
+  });
+  document.getElementById('progressBar').style.width=(all/total*100)+'%';
+  return all;
+}
+document.addEventListener('change',e=>{
+  if(e.target.type==='radio'){ document.getElementById('q-'+e.target.name)?.classList.remove('missing'); update(); }
+});
+
+// consent lock
+const agree=document.getElementById('agree'), area=document.getElementById('formArea'), btn=document.getElementById('submitBtn');
+function lock(){ area.classList.toggle('locked',!agree.checked); btn.disabled=!agree.checked; }
+agree.addEventListener('change',lock); lock();
+
+// submit (local demo only)
+btn.addEventListener('click',()=>{
+  const missing = DATA.questions.filter(q=>!document.querySelector(`input[name="${q.id}"]:checked`));
+  document.querySelectorAll('.q.missing').forEach(el=>el.classList.remove('missing'));
+  if(missing.length){
+    missing.forEach(q=>document.getElementById('q-'+q.id).classList.add('missing'));
+    document.getElementById('notice').textContent=`尚有 ${missing.length} 題未作答（第一題：${missing[0].id}），已以紅色標示。`;
+    document.getElementById('q-'+missing[0].id).scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const payload={submittedAt:new Date().toISOString(),info:{},answers:{}};
+  DATA.info.forEach((f,i)=>payload.info[f]=document.querySelector(`[name=info_${i}]`).value);
+  DATA.questions.forEach(q=>{
+    payload.answers[q.id]={answer:document.querySelector(`input[name="${q.id}"]:checked`).value,
+      evidence:document.querySelector(`[name=ev_${q.id}]`).value,
+      improve:document.querySelector(`[name=imp_${q.id}]`).value,
+      note:document.querySelector(`[name=note_${q.id}]`).value};
+  });
+  const csvEsc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['欄位','內容'].map(csvEsc).join(',')];
+  lines.push(['送出時間',new Date().toLocaleString('zh-TW')].map(csvEsc).join(','));
+  DATA.info.forEach(f=>lines.push([f,payload.info[f]].map(csvEsc).join(',')));
+  lines.push('');
+  lines.push(['編號','診斷面向','評核題目','個別填答','佐證／文件或案例','改善想法','備註'].map(csvEsc).join(','));
+  DATA.questions.forEach(q=>{const x=payload.answers[q.id];lines.push([q.id,q.dim,q.text,x.answer,x.evidence,x.improve,x.note].map(csvEsc).join(','));});
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const who=(payload.info[DATA.info[1]]||'未具名').replace(/[\\/:*?"<>|\s]/g,'_');
+  const fname=`BIA問卷_${who}_${new Date().toISOString().slice(0,10)}.csv`;
+  const url=URL.createObjectURL(blob);
+  const link=document.getElementById('dlLink'); link.href=url; link.download=fname; link.textContent='重新下載：'+fname;
+  link.click();
+  document.getElementById('submitArea').style.display='none';
+  document.getElementById('thanks').style.display='block';
+});
+
+// nav state
+const nav=document.getElementById('nav');
+const links=[...document.querySelectorAll('.nav-links a')];
+const secIds=['consent','info','dimensions','submit'];
+function onScroll(){
+  nav.classList.toggle('scrolled',scrollY>40);
+  let cur=null;
+  const qs=document.getElementById('qSections');
+  secIds.forEach(id=>{const el=document.getElementById(id); if(el.getBoundingClientRect().top<120) cur=id;});
+  if(qs.getBoundingClientRect().top<120 && qs.getBoundingClientRect().bottom>120) cur='dimensions';
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+update();
+</script>
+</body>
+</html>

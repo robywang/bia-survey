@@ -1,0 +1,59 @@
+{
+  "station_name": "Grossing-01",
+  "data_dir": "data",
+  "image_export_dir": "data/export",
+  "_image_export_dir_comment": "拍照相片資料夾：掃描病理處理單條碼後，會在此資料夾下建立以病理號命名的子資料夾",
+  "photo_name_pattern": "{pathology_no}_{kind}_{seq:02d}.jpg",
+  "_photo_name_pattern_comment": "可用欄位：{pathology_no} {chart_no} {kind}(specimen/cassette) {seq} {datetime}",
+  "report_export_dir": "data/report_outbox",
+  "camera": {
+    "backend": "simulated",
+    "_backend_choices": "simulated | opencv | pylon",
+    "device_index": 0,
+    "width": 5328,
+    "height": 4608,
+    "preview_fps": 15,
+    "jpeg_quality": 95
+  },
+  "lens": {
+    "backend": "none",
+    "_backend_choices": "none | lensconnect | camera",
+    "serial_port": "",
+    "zoom_step": 50,
+    "autofocus_on_capture": true
+  },
+  "pedal": {
+    "_comment": "三踏板預設對應 F13/F14/F15（請用踏板廠商工具把左/中/右踏板設定成這三個鍵）",
+    "capture": "F13",
+    "zoom_in": "F14",
+    "zoom_out": "F15"
+  },
+  "calibration": {
+    "_comment": "固定拍照距離下，每 mm 的像素數（以校正尺量測後寫入；可在軟體內『量尺校正』更新）",
+    "px_per_mm": 42.0
+  },
+  "lis": {
+    "backend": "mock",
+    "_backend_choices": "mock | rest",
+    "base_url": "http://lis.example.local/api",
+    "timeout_sec": 5,
+    "history_days": 3
+  },
+  "voice": {
+    "backend": "windows",
+    "_backend_choices": "windows | vosk | none",
+    "vosk_model_dir": "models/vosk-model-cn"
+  },
+  "cassette_prefixes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "local_api_port": 8765,
+  "operator": ""
+}
